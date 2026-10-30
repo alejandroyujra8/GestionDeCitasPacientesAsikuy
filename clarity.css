@@ -1,0 +1,76 @@
+/* Ajustes de lectura y acceso directo a los diagramas. */
+.diagrams-section{padding-top:20px;padding-bottom:85px}
+.diagram-reading-order{display:flex;gap:13px;align-items:flex-start;margin:28px 0 30px;padding:16px 20px;border:1px solid #d5dccb;border-radius:13px;font-size:12px;line-height:1.8;color:#65725a}
+.diagram-reading-order .icon{width:18px;height:18px;margin-top:2px;color:#7e916f}
+.diagram-reading-order strong{font-weight:600;color:#4d5e40}
+.diagrams-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.diagram-card{background:#fbfcf8;border:1px solid #dce3d2;border-radius:21px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:box-shadow .2s,border-color .2s}
+.diagram-card:hover{border-color:#b8c8aa;box-shadow:0 12px 24px #3545290b}
+.diagram-thumbnail{display:block;width:calc(100% - 20px);height:205px;margin:10px 10px 0;padding:15px 12px 28px;border:0;background:#fff;border-radius:12px;position:relative;cursor:zoom-in}
+.diagram-thumbnail img{width:100%;height:100%;object-fit:contain;display:block}
+.diagram-preview-hint{position:absolute;right:10px;bottom:8px;display:flex;align-items:center;gap:5px;font-size:9px;color:#6c7e5c;background:#f2f6eb;border:1px solid #e4eadb;border-radius:30px;padding:3px 8px}
+.diagram-preview-hint .icon{width:11px;height:11px}
+.diagram-card-copy{padding:21px;flex:1;display:flex;flex-direction:column}
+.diagram-category{font-size:9px;letter-spacing:.04em;color:#738463;margin-bottom:10px}
+.diagram-card h3{font-size:22px;line-height:1.25;letter-spacing:-.035em}
+.diagram-card-copy>p:not(.diagram-category){font-size:12px;color:#68775d;line-height:1.75;margin-top:11px;margin-bottom:22px}
+.diagram-card-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;border-top:1px solid #e3e9db;padding-top:16px}
+.diagram-card-actions .button{font-size:10px;min-height:37px;padding:10px 13px;gap:10px}
+.diagram-card-actions .button .icon{width:13px;height:13px}
+.diagram-card-actions .text-link{font-size:11px;color:#6c825a}
+.document-card-simple .document-copy{padding:25px 23px 18px;min-height:218px}
+.document-card-simple .card-meta{gap:10px;font-size:9px;margin-bottom:17px}
+.document-number{font-size:13px;color:#7b8c6d;letter-spacing:.03em}
+.document-card-simple .category-label{margin-right:auto}
+.document-card-simple .document-copy h3{font-size:23px;line-height:1.25}
+.document-card-simple .document-copy>p{font-size:12px;color:#68765d;line-height:1.8;margin-bottom:22px}
+.document-card-simple .card-bottom{font-size:10px;color:#6b7c5f}
+.section-aside{font-size:12px;line-height:1.85;max-width:300px}
+.project-description p{font-size:14px;line-height:1.85;color:#6c7563}
+.project-description .body-large{font-size:19px;color:#4f5b45}
+.scope-note p{font-size:12px}
+.prototype-copy>p:not(.eyebrow):not(.prototype-disclaimer){font-size:13px;color:#6c795f}
+.prototype-disclaimer{font-size:10px;line-height:1.7;max-width:300px;color:#79866d}
+.method-steps p{font-size:12px;color:#6b785f}
+.method-steps h3{font-size:21px}
+.journal-description{font-size:12px}
+.diagram-dialog .dialog-toolbar h2{line-height:1.3}
+.diagram-explanation{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:17px 24px;border-bottom:1px solid #e2e9d8;background:#f9fbf5}
+.diagram-explanation>p{font-size:12px;line-height:1.8;color:#657c53;max-width:740px}
+.diagram-zoom{display:flex;align-items:center;gap:7px;flex-shrink:0;font-size:11px;color:#6b805a}
+.diagram-zoom button{border:1px solid #d5e0c9;background:#fff;border-radius:8px;min-width:31px;height:31px;padding:3px 8px;font-size:14px}
+.diagram-zoom button:last-child{font-size:9px;margin-left:2px}
+.diagram-zoom output{min-width:43px;text-align:center}
+.diagram-viewport{max-height:calc(92dvh - 240px)}
+.diagram-viewport img{min-width:0;max-width:none}
+.diagram-viewer-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:11px 23px;border-top:1px solid #e4eadb}
+.diagram-viewer-footer .diagram-help{padding:0;font-size:10px;color:#728665}
+.diagram-viewer-footer .underlined-link{font-size:10px;flex-shrink:0}
+.preview-heading h3{font-size:21px}
+.reader-article{font-size:15px;line-height:1.85}
+.article-description{font-size:16px;color:#697d5b}
+.article-body table{font-size:12px}
+.article-body td,.article-body th{padding:12px 14px}
+.article-meta{color:#738565}
+.article-body pre{font-size:12px}
+.article-body pre code{font-size:inherit}
+.diagram-actions>span{font-size:11px;line-height:1.6}
+@media(max-width:1100px){.diagrams-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-thumbnail{height:225px}.diagram-explanation{align-items:flex-start;gap:15px}.diagram-explanation>p{font-size:11px}.desktop-nav{gap:22px}.diagram-card h3{font-size:23px}}
+@media(max-width:900px){.diagram-card-copy{padding:20px}.diagrams-section{padding-top:10px;padding-bottom:65px}.diagram-explanation{flex-direction:column;gap:12px}.diagram-viewport{max-height:calc(92dvh - 280px)}.method-steps{column-gap:20px}.method-steps h3{font-size:18px}}
+@media(max-width:650px){.diagrams-section{padding:6px 26px 55px}.diagrams-grid{grid-template-columns:1fr;gap:22px}.diagram-thumbnail{height:225px}.diagram-card-copy{padding:23px}.diagram-card h3{font-size:25px}.diagram-card-copy>p:not(.diagram-category){font-size:13px}.diagram-card-actions .button{font-size:11px;min-height:40px;padding:11px 16px}.diagram-card-actions .text-link{font-size:12px}.diagram-reading-order{font-size:11px;padding:15px;margin-top:24px}.document-card-simple .document-copy{min-height:0;padding:25px}.document-card-simple .document-copy h3{font-size:25px}.document-card-simple .document-copy>p{font-size:13px}.document-card-simple .card-meta{font-size:9px}.section-aside{font-size:12px;max-width:none}.project-description p{font-size:13px}.project-description .body-large{font-size:18px}.scope-note p{font-size:11px}.prototype-copy>p:not(.eyebrow):not(.prototype-disclaimer){font-size:13px}.prototype-points{font-size:12px;line-height:1.65}.prototype-disclaimer{font-size:10px}.method-steps p{font-size:12px;line-height:1.8}.method-steps h3{font-size:19px}.journal-description{font-size:11px}.reader-article{font-size:14px;line-height:1.85}.article-description{font-size:14px}.article-body table{font-size:11px}.article-body td,.article-body th{padding:11px;min-width:120px}.article-body pre{font-size:10px}.reader-article h1{font-size:30px}.diagram-dialog .dialog-toolbar{flex-wrap:nowrap;align-items:flex-start;padding:16px}.diagram-dialog .dialog-toolbar h2{font-size:18px;max-width:185px}.diagram-dialog .dialog-toolbar>div{gap:7px;flex-shrink:0}.diagram-dialog .dialog-toolbar .button{padding:8px 10px;font-size:9px;gap:7px;min-height:32px}.diagram-dialog .dialog-toolbar .button .icon{width:13px;height:13px}.diagram-explanation{padding:14px 17px;gap:10px}.diagram-explanation>p{font-size:11px;line-height:1.7}.diagram-viewport{max-height:calc(94dvh - 310px)}.diagram-viewer-footer{padding:11px 17px;gap:15px;align-items:flex-start}.diagram-viewer-footer .diagram-help{font-size:9px;line-height:1.6}.diagram-viewer-footer .underlined-link{font-size:9px;line-height:1.6}.diagram-actions>span{font-size:10px}.preview-heading h3{font-size:21px}}
+@media print{.reader-article{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5}.article-description{font-size:12pt;color:#000}.article-body table{font-size:10pt}.article-body pre{font-size:9pt}}
+
+/* Diagramas estructurados: imágenes de alta resolución y filtros por modelo. */
+.diagrams-section{padding-top:80px}
+.diagram-model-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 27px}
+.diagram-model-filter{border:1px solid #ced9c4;background:#f7f9f2;color:#647457;border-radius:30px;min-height:38px;padding:9px 17px;font-size:11px;line-height:1.4}
+.diagram-model-filter.active{background:#303d28;color:#fff;border-color:#303d28}
+.diagram-model-filter:not(.active):hover{background:#e3ebd9}
+.diagram-model-filter span{font-size:9px;margin-left:7px;opacity:.75}
+.diagram-thumbnail{height:230px;padding:10px 9px 29px}
+.diagram-thumbnail img{image-rendering:auto}
+.diagram-viewer-links{display:flex;gap:20px;align-items:center;flex-shrink:0}
+.desktop-nav{gap:25px}
+@media(max-width:1100px){.desktop-nav{gap:18px}.desktop-nav a{font-size:11px}.diagram-thumbnail{height:250px}}
+@media(max-width:900px){.desktop-nav{display:none}.menu-toggle{display:inline-flex!important}.header-cta{margin-left:auto}.diagram-viewer-footer{flex-wrap:wrap;gap:12px}.diagrams-section{padding-top:65px}}
+@media(max-width:650px){.diagrams-section{padding-top:52px}.diagram-model-filters{gap:7px;margin-bottom:23px}.diagram-model-filter{font-size:10px;min-height:35px;padding:8px 11px}.diagram-thumbnail{height:245px}.diagram-dialog .dialog-toolbar h2{max-width:165px}.diagram-dialog .dialog-toolbar .button{font-size:8px;padding:8px;gap:5px}.diagram-viewer-links{gap:18px}.diagram-viewer-footer .underlined-link{font-size:10px}.hero-actions .button{font-size:10px;padding:12px 14px;gap:9px}}
