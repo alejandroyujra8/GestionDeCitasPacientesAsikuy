@@ -8,13 +8,24 @@ export const groups=[
   {title:'Modelo de comportamiento',items:[
     ['dfd','Diagrama de flujo de datos por niveles','Sigue los datos desde el nivel general hasta el registro de una cita.'],
     ['er','Diagrama entidad–relación','Describe las entidades, sus atributos y cómo se relacionan.']
+  ]},
+  {title:'Diagramas complementarios',items:[
+    ['estados','Estados de una cita','Muestra cómo una cita solicitada se confirma, se reprograma, se cancela o se registra como atendida.'],
+    ['casos-de-uso','Diagrama de casos de uso','Muestra las funciones disponibles para el paciente y el personal del consultorio.'],
+    ['secuencia','Diagrama de secuencia','Sigue la solicitud de una cita desde el portal hasta su registro o rechazo.'],
+    ['actividades','Diagrama de actividades','Muestra la validación del turno y los resultados posibles de la solicitud.'],
+  ]},
+  {title:'Documentación del proyecto',items:[
+    ['arbol-de-problemas','Árbol de problemas','Relaciona las causas de las dificultades al gestionar citas con sus efectos en el paciente y el consultorio.'],
+    ['cronograma-de-actividades','Cronograma de actividades','Muestra la secuencia de actividades del proyecto y permite identificar cuáles se desarrollan al mismo tiempo.'],
+    ['clases','Clases del sistema','Presenta las clases del sistema y las relaciones que intervienen al organizar una cita.']
   ]}
 ];
 const topics=groups.flatMap(g=>g.items);
 export const team=['Alejandro Andres Yujra Paye','Delma Fernanda Choque Valencia','Josue Elias Morales Espinoza','Grissel Noemi Tinta Lopez','Rosleny Mayra Coariti Colque','Javier Averanga Quelka'];
 const links=g=>g.items.map(([id,label,h])=>'<a href="#modelo/'+id+'" data-hint="'+esc(h)+'">'+label+'</a>').join('');
 export function contextualPanel(){
-  return '<div class="pop-head"><div><p class="pop-label">Paradigma del análisis estructurado</p><strong>Modelo esencial</strong></div>'+icon('layers')+'</div><div class="model-groups">'+groups.map(g=>'<div class="model-group"><h3>'+g.title+'</h3>'+links(g)+'</div>').join('')+'</div><div class="model-hint" data-tip>El modelo ambiental delimita el sistema. El modelo de comportamiento explica sus procesos y sus datos.</div><div class="pop-foot"><a href="#modelo/inicio">Ver modelo completo</a><a href="#modelo/video">Video del diagrama</a></div>';
+  return '<div class="pop-head"><div><p class="pop-label">Mi Cita Asikuy</p><strong>Ayuda del sistema</strong></div>'+icon('layers')+'</div><div class="model-groups">'+groups.map(g=>'<div class="model-group"><h3>'+g.title+'</h3>'+links(g)+'</div>').join('')+'</div><div class="model-hint" data-tip>El modelo ambiental delimita el sistema. El modelo de comportamiento explica sus procesos y sus datos.</div><div class="pop-foot"><a href="#modelo/inicio">Ver todos los apartados</a><a href="#modelo/video">Video de presentación</a></div>';
 }
 const events=[
  ['El paciente completa su registro.','Nombre y datos del perfil.','Crea la cuenta de cliente y su ficha de paciente.'],
@@ -34,38 +45,49 @@ const entities=[
  ['Cita','id, paciente_id, horario_id, fecha, hora, estado, revisión','Vincula a un paciente con una franja en una fecha concreta.']
 ];
 const figs={
+ 'estados':['Estados de una cita','Muestra cómo una cita solicitada se confirma, se reprograma, se cancela o se registra como atendida.'],
+ 'casos-de-uso':['Diagrama de casos de uso','Muestra las funciones disponibles para el paciente y el personal del consultorio.'],
+ 'clases':['Clases del sistema','Presenta las clases, sus atributos y sus relaciones en la agenda.'],
+ 'secuencia':['Diagrama de secuencia','Sigue la solicitud de una cita desde el portal hasta su registro o rechazo.'],
+ 'actividades':['Diagrama de actividades','Muestra la validación del turno y los resultados posibles de la solicitud.'],
+
  contexto:['Diagrama de contexto','El proceso central recibe las solicitudes de pacientes y administración. Las flechas de regreso indican qué información obtiene cada uno.'],
- 'dfd-0':['DFD de nivel 0','Los cuatro procesos son gestionar usuarios, consultar disponibilidad, gestionar citas y administrar agenda. Los almacenes reúnen usuarios y pacientes (D1), profesionales y horarios (D2) y citas (D3).'],
+ 'dfd-0':['DFD de nivel 0','Los cuatro procesos son gestionar usuarios, consultar disponibilidad, gestionar citas y administrar agenda. Los almacenes reúnen usuarios y pacientes (BD 1), profesionales y horarios (BD 2) y citas (BD 3).'],
  'dfd-1':['DFD de nivel 1','El proceso 3, Gestionar citas, se divide en registrar la solicitud, cambiar la reserva, consultar las citas propias y actualizar el estado.'],
  'dfd-2':['DFD de nivel 2','El proceso 3.1, Registrar solicitud, identifica al paciente, verifica el horario y guarda la solicitud. El resultado vuelve al paciente.'],
  'entidad-relacion':['Diagrama entidad–relación de la agenda','Usuario y Paciente se relacionan uno a cero o uno. Cada paciente y cada horario pueden tener muchas citas. Cada horario pertenece a un odontólogo.']
 };
-const figure=id=>'<figure style="margin:18px 0"><img loading="lazy" class="diagram-photo" src="./modelos/'+id+'.png" alt="'+esc(figs[id][1])+'"><figcaption class="diagram-tools"><button class="btn outline compact" data-zoom="'+id+'">'+icon('expand')+'Ampliar diagrama</button><a class="textlink" href="./modelos/'+id+'.png" download>Descargar imagen</a></figcaption></figure>';
+for (const [id, title, description] of topics) {
+  if (!figs[id]) figs[id] = [title, description];
+}
+const diagramUrl = id => './modelos/' + id + '.webp';
+const figure=id=>'<figure style="margin:18px 0"><img loading="lazy" class="diagram-photo" src="'+diagramUrl(id)+'" alt="'+esc(figs[id][1])+'"><figcaption class="diagram-tools"><button class="btn outline compact" data-zoom="'+id+'">'+icon('expand')+'Ampliar diagrama</button><a class="textlink" href="'+diagramUrl(id)+'" download>Descargar imagen</a></figcaption></figure>';
 const dfdTabs=(lv)=>'<div class="tabs">'+[0,1,2].map(n=>'<a class="tab '+(n===lv?'active':'')+'" href="#modelo/dfd'+(n?'-'+n:'')+'">Nivel '+n+'</a>').join('')+'</div>';
 function lesson(key){
   if(key==='inicio')return '<h2>Modelo esencial</h2><p>El modelo ambiental muestra quién interactúa con el portal y qué solicita. El modelo de comportamiento explica cómo se procesan esas solicitudes y qué datos se guardan.</p><div class="cards-2">'+groups.map(g=>'<section class="profile-card model-group"><h3>'+g.title+'</h3>'+links(g)+'</section>').join('')+'</div>';
   if(key==='proposito')return '<h2>Declaración de propósitos</h2><p>Organizar las citas del consultorio dental Asikuy para que los pacientes puedan consultar horarios, solicitar, reprogramar y cancelar sus reservas, y para que el personal pueda administrar las franjas de atención y el estado de cada cita.</p><p>El portal conserva los datos necesarios para organizar la agenda. Cada paciente accede a sus reservas y el personal autorizado consulta el conjunto de citas.</p>';
   if(key==='contexto')return '<h2>Diagrama de contexto</h2><p>'+figs.contexto[1]+'</p>'+figure('contexto');
   if(key==='acontecimientos')return '<h2>Lista de acontecimientos</h2><p>Cada fila vincula un hecho del consultorio con los datos que recibe el sistema y su respuesta.</p>'+rows(['Acontecimiento','Entrada','Respuesta'],events);
-  if(/^dfd(?:-[12])?$/.test(key)){const lv=Number(key.slice(4)||0),id='dfd-'+lv;return '<h2>Diagrama de flujo de datos por niveles</h2>'+dfdTabs(lv)+'<p>'+figs[id][1]+'</p>'+figure(id)+'<p class="fine">Los rectángulos representan participantes, los óvalos son procesos y los almacenes llevan un código D. Las flechas llevan datos en el sentido indicado. Un mismo participante puede repetirse para que las líneas se lean mejor.</p>';}
+  if(/^dfd(?:-[12])?$/.test(key)){const lv=Number(key.slice(4)||0),id='dfd-'+lv;return '<h2>Diagrama de flujo de datos por niveles</h2>'+dfdTabs(lv)+'<p>'+figs[id][1]+'</p>'+figure(id)+'<p class="fine">Los rectángulos representan participantes, los óvalos son procesos y los almacenes llevan un código BD. Las flechas llevan datos en el sentido indicado. Un mismo participante puede repetirse para que las líneas se lean mejor.</p>';}
   if(key==='er')return '<h2>Diagrama entidad–relación</h2><p>Para recuperar una reserva, el sistema parte de Cita y sigue dos referencias: una lleva al paciente y la otra al horario de su odontólogo.</p>'+figure('entidad-relacion')+'<p><strong>Lectura de las claves.</strong> PK identifica un registro. FK enlaza con otra entidad. 0..1 significa cero o uno, y 0..N significa cero o varios.</p>'+rows(['Entidad','Atributos','Uso en la agenda'],entities)+'<p>La revisión evita sobrescribir un cambio más reciente. Las restricciones de la base de datos impiden reservar dos veces la misma franja en la misma fecha o citar al mismo paciente a la misma hora.</p><a class="btn primary" href="#modelo/video">'+icon('play')+'Ver explicación en video</a>';
-  if(key==='video')return '<h2>De un horario libre a una cita</h2><p>Recorre el diagrama entidad–relación, sus claves y el camino de una reserva hasta su confirmación.</p><video class="video" controls playsinline preload="metadata" poster="./video/portada.webp"><source src="./video/diagrama-er.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="./video/subtitulos.vtt">Tu navegador no puede reproducir el video.</video><div class="diagram-tools"><a href="./video/diagrama-er.mp4" class="btn outline compact" download>Descargar video</a><a class="textlink" href="./video/guion.txt" download>Guion para el equipo</a></div>';
+  if(Object.hasOwn(figs,key))return '<h2>'+esc(figs[key][0])+'</h2><p>'+esc(figs[key][1])+'</p>'+figure(key);
+  if(key==='video')return '<h2>Presentación de Mi Cita Asikuy</h2><p>Mira la presentación del sistema de citas del consultorio Asikuy.</p><video class="video" controls playsinline preload="metadata" poster="./video/portada.webp"><source src="./video/VideoPresentacionSistema.mp4" type="video/mp4">Tu navegador no puede reproducir el video.</video><div class="diagram-tools"><a href="./video/VideoPresentacionSistema.mp4" class="btn outline compact" download>Descargar video</a><a class="textlink" href="./video/guion.txt" download>Guion para el equipo</a></div>';
   return '';
 }
-const options=[['inicio','Modelo esencial'],...topics.map(t=>[t[0],t[1]]),['video','Video del diagrama']];
+const options=[['inicio','Modelo esencial'],...topics.map(t=>[t[0],t[1]]),['video','Video de presentación']];
 export function modelPage(key='inicio'){
   if(!options.some(([id])=>id===key)&&!/^dfd-[12]$/.test(key))key='inicio';
   const label=key.startsWith('dfd')?'dfd':key, group=groups.find(g=>g.items.some(t=>t[0]===label));
-  const side='<a href="#modelo/inicio">Modelo esencial</a>'+groups.map(g=>'<h3>'+g.title+'</h3>'+links(g)).join('')+'<hr class="divider"><a href="#modelo/video">Video del diagrama</a>';
-  main().innerHTML='<div class="shell page-inner">'+heading('Ayuda del sistema','Análisis estructurado')+'<div class="help-grid"><aside class="help-nav" aria-label="Índice del modelo">'+side+'</aside><article class="box reading"><label class="filter-label mobile-topic">Ir al apartado<select class="field" id="topic-select">'+options.map(([id,t])=>'<option value="'+id+'" '+(id===label?'selected':'')+'>'+t+'</option>').join('')+'</select></label><div class="help-bread">Modelo esencial'+(group?' / '+group.title:'')+'</div>'+lesson(key)+'</article></div></div>';
+  const side='<a href="#modelo/inicio">Modelo esencial</a>'+groups.map(g=>'<h3>'+g.title+'</h3>'+links(g)).join('')+'<hr class="divider"><a href="#modelo/video">Video de presentación</a>';
+  main().innerHTML='<div class="shell page-inner">'+heading('Mi Cita Asikuy','Ayuda del sistema')+'<div class="help-grid"><aside class="help-nav" aria-label="Índice del modelo">'+side+'</aside><article class="box reading"><label class="filter-label mobile-topic">Ir al apartado<select class="field" id="topic-select">'+options.map(([id,t])=>'<option value="'+id+'" '+(id===label?'selected':'')+'>'+t+'</option>').join('')+'</select></label><div class="help-bread">Ayuda del sistema'+(group?' / '+group.title:'')+'</div>'+lesson(key)+'</article></div></div>';
   main().querySelector('.help-nav a[href="#modelo/'+label+'"]')?.setAttribute('aria-current','page');
   $('#topic-select').onchange=e=>go('modelo/'+e.target.value);
   main().querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.zoom;let size=100;const d=showDialog(figs[id][0],'<div class="row"><button class="btn outline compact" data-minus aria-label="Reducir tamaño">−</button><output>100 %</output><button class="btn outline compact" data-plus aria-label="Aumentar tamaño">+</button></div><div class="zoom-scroll"><img src="./modelos/'+id+'.png" alt="'+esc(figs[id][1])+'"></div>');d.classList.add('figure-dialog');
+    const id=b.dataset.zoom;let size=100;const d=showDialog(figs[id][0],'<div class="row"><button class="btn outline compact" data-minus aria-label="Reducir tamaño">−</button><output>100 %</output><button class="btn outline compact" data-plus aria-label="Aumentar tamaño">+</button></div><div class="zoom-scroll"><img src="'+diagramUrl(id)+'" alt="'+esc(figs[id][1])+'"></div>');d.classList.add('figure-dialog');
     const set=n=>{size=Math.max(75,Math.min(300,n));$('img',d).style.width=size+'%';$('output',d).textContent=size+' %';};$('[data-minus]',d).onclick=()=>set(size-25);$('[data-plus]',d).onclick=()=>set(size+25);
   });
 }
 export function credits(){
   const descarga=document.documentElement.dataset.agenda==='dispositivo' ? '<a class="textlink" download href="./descargas/Mi_Cita_Asikuy_Acceso_Local.zip">Descargar versión para computadora (ZIP)</a>' : '';
-  main().innerHTML='<div class="shell page-inner">'+heading('Análisis y Diseño de Sistemas','Equipo del proyecto','Proyecto académico de la Carrera de Informática de la UMSA, La Paz.')+'<div class="box"><h2 style="font-size:1.55rem">Integrantes</h2><ul class="credit-list">'+team.map(n=>'<li>'+n+'</li>').join('')+'</ul><div class="actions"><a class="textlink" href="#modelo/video">Ver la explicación del diagrama</a>'+descarga+'</div></div></div>';
+  main().innerHTML='<div class="shell page-inner">'+heading('Análisis y Diseño de Sistemas','Equipo del proyecto','Proyecto académico de la Carrera de Informática de la UMSA, La Paz.')+'<div class="box"><h2 style="font-size:1.55rem">Integrantes</h2><ul class="credit-list">'+team.map(n=>'<li>'+n+'</li>').join('')+'</ul><div class="actions"><a class="textlink" href="#modelo/video">Ver el video de presentación</a>'+descarga+'</div></div></div>';
 }

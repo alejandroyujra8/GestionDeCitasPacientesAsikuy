@@ -1,5 +1,5 @@
 import { $, main, state, esc, icon, icons, go, heading, linkButton, empty, setAgendaRefresh } from './ui.js';
-import { contextualPanel, modelPage, credits } from './modelo.js';
+import { contextualPanel, modelPage, credits } from './modelo.js?v=ayuda3';
 import { bindBooking, widget, bookingPage, mine, draft } from './reservas.js';
 import { refresh, accountNav, login, register } from './cuenta.js';
 import { panel } from './admin.js';

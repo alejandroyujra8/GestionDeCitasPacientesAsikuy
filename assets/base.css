@@ -12,3 +12,6 @@
 
 .acceso-personal{margin-top:12px}.form label small{font-weight:400}
 @media(max-width:760px){.account-grid .box{grid-row:1}.account-grid .account-aside{grid-row:2}}
+
+#menu-ayuda{max-height:65vh;overflow-y:auto}
+.zoom-scroll{background:#fff}
