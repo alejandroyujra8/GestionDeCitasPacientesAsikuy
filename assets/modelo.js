@@ -63,6 +63,28 @@ for (const [id, title, description] of topics) {
 const diagramUrl = id => './modelos/' + id + '.webp';
 const figure=id=>'<figure style="margin:18px 0"><img loading="lazy" class="diagram-photo" src="'+diagramUrl(id)+'" alt="'+esc(figs[id][1])+'"><figcaption class="diagram-tools"><button class="btn outline compact" data-zoom="'+id+'">'+icon('expand')+'Ampliar diagrama</button><a class="textlink" href="'+diagramUrl(id)+'" download>Descargar imagen</a></figcaption></figure>';
 const dfdTabs=(lv)=>'<div class="tabs">'+[0,1,2].map(n=>'<a class="tab '+(n===lv?'active':'')+'" href="#modelo/dfd'+(n?'-'+n:'')+'">Nivel '+n+'</a>').join('')+'</div>';
+function youtubeId(text) {
+  try {
+    const url = new URL(text.trim());
+    let id;
+    if (url.hostname === 'youtu.be') id = url.pathname.slice(1);
+    if (['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+      id = url.pathname === '/watch' ? url.searchParams.get('v') : url.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)$/)?.[1];
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id || '') ? id : null;
+  } catch { return null; }
+}
+async function loadPresentation(container) {
+  try {
+    const response = await fetch('./video/enlace.txt', {cache:'no-store'});
+    if (!response.ok) throw new Error();
+    const id = youtubeId(await response.text());
+    if (!id) throw new Error();
+    container.innerHTML = '<iframe title="Presentación de Mi Cita Asikuy" src="https://www.youtube-nocookie.com/embed/'+id+'" style="width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a class="textlink" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Ver en YouTube</a>';
+  } catch {
+    container.textContent = 'El video de presentación está pendiente de publicación.';
+  }
+}
 function lesson(key){
   if(key==='inicio')return '<h2>Modelo esencial</h2><p>El modelo ambiental muestra quién interactúa con el portal y qué solicita. El modelo de comportamiento explica cómo se procesan esas solicitudes y qué datos se guardan.</p><div class="cards-2">'+groups.map(g=>'<section class="profile-card model-group"><h3>'+g.title+'</h3>'+links(g)+'</section>').join('')+'</div>';
   if(key==='proposito')return '<h2>Declaración de propósitos</h2><p>Organizar las citas del consultorio dental Asikuy para que los pacientes puedan consultar horarios, solicitar, reprogramar y cancelar sus reservas, y para que el personal pueda administrar las franjas de atención y el estado de cada cita.</p><p>El portal conserva los datos necesarios para organizar la agenda. Cada paciente accede a sus reservas y el personal autorizado consulta el conjunto de citas.</p>';
@@ -71,7 +93,7 @@ function lesson(key){
   if(/^dfd(?:-[12])?$/.test(key)){const lv=Number(key.slice(4)||0),id='dfd-'+lv;return '<h2>Diagrama de flujo de datos por niveles</h2>'+dfdTabs(lv)+'<p>'+figs[id][1]+'</p>'+figure(id)+'<p class="fine">Los rectángulos representan participantes, los óvalos son procesos y los almacenes llevan un código BD. Las flechas llevan datos en el sentido indicado. Un mismo participante puede repetirse para que las líneas se lean mejor.</p>';}
   if(key==='er')return '<h2>Diagrama entidad–relación</h2><p>Para recuperar una reserva, el sistema parte de Cita y sigue dos referencias: una lleva al paciente y la otra al horario de su odontólogo.</p>'+figure('entidad-relacion')+'<p><strong>Lectura de las claves.</strong> PK identifica un registro. FK enlaza con otra entidad. 0..1 significa cero o uno, y 0..N significa cero o varios.</p>'+rows(['Entidad','Atributos','Uso en la agenda'],entities)+'<p>La revisión evita sobrescribir un cambio más reciente. Las restricciones de la base de datos impiden reservar dos veces la misma franja en la misma fecha o citar al mismo paciente a la misma hora.</p><a class="btn primary" href="#modelo/video">'+icon('play')+'Ver explicación en video</a>';
   if(Object.hasOwn(figs,key))return '<h2>'+esc(figs[key][0])+'</h2><p>'+esc(figs[key][1])+'</p>'+figure(key);
-  if(key==='video')return '<h2>Presentación de Mi Cita Asikuy</h2><p>Mira la presentación del sistema de citas del consultorio Asikuy.</p><video class="video" controls playsinline preload="metadata" poster="./video/portada.webp"><source src="./video/VideoPresentacionSistema.mp4" type="video/mp4">Tu navegador no puede reproducir el video.</video><div class="diagram-tools"><a href="./video/VideoPresentacionSistema.mp4" class="btn outline compact" download>Descargar video</a><a class="textlink" href="./video/guion.txt" download>Guion para el equipo</a></div>';
+  if(key==='video')return '<h2>Presentación de Mi Cita Asikuy</h2><div id="presentacion" aria-live="polite">Cargando video…</div>';
   return '';
 }
 const options=[['inicio','Modelo esencial'],...topics.map(t=>[t[0],t[1]]),['video','Video de presentación']];
@@ -81,6 +103,7 @@ export function modelPage(key='inicio'){
   const side='<a href="#modelo/inicio">Modelo esencial</a>'+groups.map(g=>'<h3>'+g.title+'</h3>'+links(g)).join('')+'<hr class="divider"><a href="#modelo/video">Video de presentación</a>';
   main().innerHTML='<div class="shell page-inner">'+heading('Mi Cita Asikuy','Ayuda del sistema')+'<div class="help-grid"><aside class="help-nav" aria-label="Índice del modelo">'+side+'</aside><article class="box reading"><label class="filter-label mobile-topic">Ir al apartado<select class="field" id="topic-select">'+options.map(([id,t])=>'<option value="'+id+'" '+(id===label?'selected':'')+'>'+t+'</option>').join('')+'</select></label><div class="help-bread">Ayuda del sistema'+(group?' / '+group.title:'')+'</div>'+lesson(key)+'</article></div></div>';
   main().querySelector('.help-nav a[href="#modelo/'+label+'"]')?.setAttribute('aria-current','page');
+  if (key === 'video') loadPresentation($('#presentacion'));
   $('#topic-select').onchange=e=>go('modelo/'+e.target.value);
   main().querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
     const id=b.dataset.zoom;let size=100;const d=showDialog(figs[id][0],'<div class="row"><button class="btn outline compact" data-minus aria-label="Reducir tamaño">−</button><output>100 %</output><button class="btn outline compact" data-plus aria-label="Aumentar tamaño">+</button></div><div class="zoom-scroll"><img src="'+diagramUrl(id)+'" alt="'+esc(figs[id][1])+'"></div>');d.classList.add('figure-dialog');
