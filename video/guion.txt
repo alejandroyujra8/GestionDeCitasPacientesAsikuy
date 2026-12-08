@@ -1,0 +1,43 @@
+MI CITA ASIKUY
+Cómo una reserva se convierte en una cita
+Guion de exposición · Diagrama entidad–relación
+
+Duración del video de referencia: 4:02. Puede exponer una persona o pueden repartirse estas seis partes. La voz del video es sintética.
+
+0:00 – 0:35 | De un horario libre a una cita
+Participación sugerida: Alejandro Andres Yujra Paye
+Vamos a seguir una cita en Mi Cita Asikuy, desde el registro del paciente hasta su confirmación en recepción.
+Para explicarla elegimos el diagrama entidad–relación del modelo de comportamiento. Nos permite saber qué datos guardamos y cómo recuperamos una cita sin confundirla con otra.
+Dibujamos el diagrama con Graphviz. En su lenguaje DOT escribimos los nombres de las entidades, los atributos y sus relaciones. Graphviz genera la imagen que se abre en la ayuda del portal.
+
+0:35 – 1:18 | Quién pide la cita
+Participación sugerida: Delma Fernanda Choque Valencia
+Empecemos con Ana, una paciente que entra por primera vez. Cuando completa su registro, se crea un usuario. Guardamos su identificador, nombre, correo y rol.
+Para el rol cliente, el sistema también crea un paciente. Guarda su propio identificador, la referencia al usuario y un teléfono opcional. La cuenta de administración puede existir sin ficha de paciente.
+La relación se lee así: un paciente pertenece a un único usuario, y un usuario puede tener cero o una ficha. El sistema usa el identificador para encontrar sus citas, incluso si otra persona tiene el mismo nombre.
+
+1:18 – 2:01 | Quién atiende y cuándo
+Participación sugerida: Josue Elias Morales Espinoza
+Ahora veamos cómo aparece una hora libre. En Odontólogo guardamos el identificador, el nombre y el área de atención. El doctor Miguel Ángel Ticona es uno de los profesionales de la agenda.
+Cada horario pertenece a un solo odontólogo. Sus atributos indican el día de la semana, la hora de inicio y si está activo. Un profesional puede ofrecer muchas franjas de media hora.
+Por ejemplo, el lunes a las nueve es un horario semanal. Para mostrarlo disponible en un lunes concreto, el portal comprueba que esté activo, que la hora siga por venir y que el turno siga libre para esa fecha.
+
+2:01 – 2:42 | Qué guarda una reserva
+Participación sugerida: Grissel Noemi Tinta Lopez
+En el centro del diagrama está Cita. Tiene un identificador propio y dos claves foráneas: una señala al paciente y la otra al horario que eligió.
+Además guarda la fecha concreta, la hora, el estado y un número de revisión. El estado inicial es solicitada. La revisión cambia con cada actualización para que dos personas no sobrescriban el mismo cambio.
+Un paciente puede acumular varias citas. Un horario semanal también puede aparecer en varias citas a lo largo del tiempo. Cada cita, en cambio, corresponde a un solo paciente y a una sola franja.
+
+2:42 – 3:21 | Cómo se guarda en el portal
+Participación sugerida: Rosleny Mayra Coariti Colque
+Volvamos a la pantalla de Ana. Elige un lunes, selecciona al doctor y marca las nueve. Al pulsar Solicitar cita, el servidor reconoce su cuenta y recupera su ficha de paciente.
+El servidor vuelve a comprobar la disponibilidad y guarda la cita. Dos reglas en la base impiden ocupar dos veces la misma franja en esa fecha y asignar al mismo paciente dos citas simultáneas.
+Si otra persona acaba de reservar ese turno, Ana recibe un aviso y puede elegir otro. Si se guarda, ve la solicitud en Mis citas. La agenda pública deja de ofrecer esa hora.
+
+3:21 – 4:02 | Cómo llega a administración
+Participación sugerida: Javier Averanga Quelka
+Al entrar a administración, recepción consulta la misma cita. El sistema cruza Paciente con Usuario para mostrar el nombre, y Horario con Odontólogo para mostrar quién atenderá.
+Al confirmar, recepción cambia el estado del mismo registro. Ana ve la confirmación desde su cuenta. Si cancela una cita futura, queda el registro de la cancelación y vuelve a liberarse el horario.
+Así se integra el diagrama en el sistema: los datos que relacionamos en el dibujo son los que permiten que ambas pantallas compartan una sola agenda. El modelo se puede volver a consultar en Ayuda del sistema.
+
+Herramientas: Graphviz (archivo DOT y diagrama vectorial), composición HTML y FFmpeg (codificación de video). Narración de referencia: Piper, voz es_MX-ald-medium.

@@ -1,0 +1,20 @@
+digraph Asikuy {
+graph [rankdir=LR, bgcolor="white", pad=0.20, nodesep=0.38, ranksep=0.55, splines=polyline, fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", fontsize=12, color="#8EABA5", fontcolor="#153D3A", style="rounded,filled", fillcolor="#EDF6F2", penwidth=1.25, margin="0.14,0.10"]; edge [fontname="DejaVu Sans", fontsize=9.5, fontcolor="#274B52", color="#548477", arrowsize=.72, penwidth=1.25];
+p [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente"];
+z [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente"];
+a [shape=ellipse, style=filled, color="#268477",fillcolor="#def0e9",label="3.1.1 Identificar\nal paciente"];
+b [shape=ellipse, style=filled, color="#268477",fillcolor="#def0e9",label="3.1.2 Verificar\nturno y cruces"];
+c [shape=ellipse, style=filled, color="#268477",fillcolor="#def0e9",label="3.1.3 Guardar\nsolicitud"];
+d1 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D1 · Usuarios y pacientes"];
+d2 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D2 · Profesionales y horarios"];
+d3 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D3 · Citas"];
+p -> a [label="Datos de reserva"];
+d1 -> a [label="Ficha"];
+a -> b [label="Solicitud identificada"];
+d2 -> b [label="Horario"];
+d3 -> b [label="Citas activas"];
+b -> c [label="Solicitud validada"];
+b -> z [label="Aviso de horario\nno disponible"];
+c -> d3 [label="Nueva cita"];
+c -> z [label="Solicitud registrada\no aviso de cruce"];
+}

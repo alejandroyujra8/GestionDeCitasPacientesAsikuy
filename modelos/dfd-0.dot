@@ -1,0 +1,52 @@
+digraph Asikuy {
+graph [rankdir=LR, bgcolor="white", pad=0.20, nodesep=0.38, ranksep=0.55, splines=polyline, fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", fontsize=12, color="#8EABA5", fontcolor="#153D3A", style="rounded,filled", fillcolor="#EDF6F2", penwidth=1.25, margin="0.14,0.10"]; edge [fontname="DejaVu Sans", fontsize=9.5, fontcolor="#274B52", color="#548477", arrowsize=.72, penwidth=1.25];
+subgraph cluster_a { style="rounded";color="#d6e4df";margin=14;
+ina [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente /\nAdministración"];
+pa [shape=ellipse, style=filled, color="#268477",fillcolor="#def0e9",label="1. Gestionar\nusuarios"];
+outa [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente /\nAdministración"];
+ina -> pa [label="Datos de alta\no invitación"];
+pa -> outa [label="Perfil o resultado\nde autorización"];
+da0 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D1 · Usuarios y pacientes"];
+da0 -> pa [label="Perfil y permiso"];
+pa -> da0 [label="Alta o invitación"];
+}
+subgraph cluster_b { style="rounded";color="#d6e4df";margin=14;
+inb [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente"];
+pb [shape=ellipse, style=filled, color="#268477",fillcolor="#def0e9",label="2. Consultar\ndisponibilidad"];
+outb [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente"];
+inb -> pb [label="Fecha y profesional"];
+pb -> outb [label="Horas libres"];
+db0 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D2 · Profesionales y horarios"];
+db0 -> pb [label="Franjas activas"];
+db1 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D3 · Citas"];
+db1 -> pb [label="Citas ocupadas"];
+}
+subgraph cluster_c { style="rounded";color="#d6e4df";margin=14;
+inc [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente /\nAdministración"];
+pc [shape=ellipse, style=filled, color="#268477",fillcolor="#def0e9",label="3. Gestionar\ncitas"];
+outc [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Paciente /\nAdministración"];
+inc -> pc [label="Solicitud, consulta\no cambio de cita"];
+pc -> outc [label="Mis citas o resultado\ndel cambio"];
+dc0 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D1 · Usuarios y pacientes"];
+dc0 -> pc [label="Ficha y rol"];
+dc1 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D2 · Profesionales y horarios"];
+dc1 -> pc [label="Horario y profesional"];
+dc2 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D3 · Citas"];
+dc2 -> pc [label="Cita y ocupación"];
+pc -> dc2 [label="Cita nueva o cambio"];
+}
+subgraph cluster_d { style="rounded";color="#d6e4df";margin=14;
+ind [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Administración"];
+pd [shape=ellipse, style=filled, color="#268477",fillcolor="#def0e9",label="4. Administrar\nagenda"];
+outd [shape=box, style="filled",fillcolor="#f1f1fb",color="#7988af",label="Administración"];
+ind -> pd [label="Fecha, profesional\no ajuste de franja"];
+pd -> outd [label="Agenda diaria o\nresultado del ajuste"];
+dd0 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D1 · Usuarios y pacientes"];
+dd0 -> pd [label="Nombre del paciente"];
+dd1 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D2 · Profesionales y horarios"];
+dd1 -> pd [label="Franjas y profesionales"];
+pd -> dd1 [label="Franja actualizada"];
+dd2 [shape=record,style=filled, fillcolor="#fff7e9",color="#baa67f",label="D3 · Citas"];
+dd2 -> pd [label="Citas del día"];
+}
+}
