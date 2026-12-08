@@ -40,7 +40,7 @@ const figs={
  'dfd-2':['DFD de nivel 2','El proceso 3.1, Registrar solicitud, identifica al paciente, verifica el horario y guarda la solicitud. El resultado vuelve al paciente.'],
  'entidad-relacion':['Diagrama entidad–relación de la agenda','Usuario y Paciente se relacionan uno a cero o uno. Cada paciente y cada horario pueden tener muchas citas. Cada horario pertenece a un odontólogo.']
 };
-const figure=id=>'<figure style="margin:18px 0"><img loading="lazy" class="diagram-photo" src="./modelos/'+id+'.svg" alt="'+esc(figs[id][1])+'"><figcaption class="diagram-tools"><button class="btn outline compact" data-zoom="'+id+'">'+icon('expand')+'Ampliar diagrama</button><a class="textlink" href="./modelos/'+id+'.svg" download>Descargar imagen</a></figcaption></figure>';
+const figure=id=>'<figure style="margin:18px 0"><img loading="lazy" class="diagram-photo" src="./modelos/'+id+'.png" alt="'+esc(figs[id][1])+'"><figcaption class="diagram-tools"><button class="btn outline compact" data-zoom="'+id+'">'+icon('expand')+'Ampliar diagrama</button><a class="textlink" href="./modelos/'+id+'.png" download>Descargar imagen</a></figcaption></figure>';
 const dfdTabs=(lv)=>'<div class="tabs">'+[0,1,2].map(n=>'<a class="tab '+(n===lv?'active':'')+'" href="#modelo/dfd'+(n?'-'+n:'')+'">Nivel '+n+'</a>').join('')+'</div>';
 function lesson(key){
   if(key==='inicio')return '<h2>Modelo esencial</h2><p>El modelo ambiental muestra quién interactúa con el portal y qué solicita. El modelo de comportamiento explica cómo se procesan esas solicitudes y qué datos se guardan.</p><div class="cards-2">'+groups.map(g=>'<section class="profile-card model-group"><h3>'+g.title+'</h3>'+links(g)+'</section>').join('')+'</div>';
@@ -61,7 +61,7 @@ export function modelPage(key='inicio'){
   main().querySelector('.help-nav a[href="#modelo/'+label+'"]')?.setAttribute('aria-current','page');
   $('#topic-select').onchange=e=>go('modelo/'+e.target.value);
   main().querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.zoom;let size=100;const d=showDialog(figs[id][0],'<div class="row"><button class="btn outline compact" data-minus aria-label="Reducir tamaño">−</button><output>100 %</output><button class="btn outline compact" data-plus aria-label="Aumentar tamaño">+</button></div><div class="zoom-scroll"><img src="./modelos/'+id+'.svg" alt="'+esc(figs[id][1])+'"></div>');d.classList.add('figure-dialog');
+    const id=b.dataset.zoom;let size=100;const d=showDialog(figs[id][0],'<div class="row"><button class="btn outline compact" data-minus aria-label="Reducir tamaño">−</button><output>100 %</output><button class="btn outline compact" data-plus aria-label="Aumentar tamaño">+</button></div><div class="zoom-scroll"><img src="./modelos/'+id+'.png" alt="'+esc(figs[id][1])+'"></div>');d.classList.add('figure-dialog');
     const set=n=>{size=Math.max(75,Math.min(300,n));$('img',d).style.width=size+'%';$('output',d).textContent=size+' %';};$('[data-minus]',d).onclick=()=>set(size-25);$('[data-plus]',d).onclick=()=>set(size+25);
   });
 }
